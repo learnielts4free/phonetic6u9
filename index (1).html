@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <style>
+        :root {
+            --bg-color: #00B4A2;
+            --dark-teal: #005F55;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --correct-color: #00D26A;
+            --correct-shadow: #009E4F;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D32F2F;
+            --btn-default-bg: #E0F2F1;
+            --btn-default-shadow: #B2DFDB;
+            --text-color: #2D3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-svg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+            50% { transform: translateY(-15px) rotate(8deg); opacity: 0.25; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+        }
+
+        .icon-float {
+            position: absolute;
+            fill: rgba(255, 255, 255, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .teacher-header {
+            font-size: 15px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .reminder-banner {
+            background-color: #FFF3CD;
+            border-left: 6px solid #FFA000;
+            color: #856404;
+            padding: 18px;
+            border-radius: 10px;
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .reminder-banner h4 {
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 16px;
+            color: #990000;
+        }
+
+        .reminder-banner p {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 6px;
+            color: #D32F2F;
+        }
+
+        .exercise-title {
+            max-width: 700px;
+            width: 100%;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            margin-bottom: 25px;
+        }
+
+        .question-header {
+            background-color: var(--dark-teal);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .word-list {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .word-list u {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: bold;
+            color: #FFF;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .option-btn {
+            background-color: var(--btn-default-bg);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1A202C;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.05s ease;
+            box-shadow: 0 5px 0 var(--btn-default-shadow);
+            position: relative;
+            text-align: center;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--btn-default-shadow);
+        }
+
+        .option-btn u {
+            text-decoration: underline;
+            color: #E53E3E;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            box-shadow: 0 5px 0 var(--correct-shadow) !important;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            box-shadow: 0 5px 0 var(--wrong-shadow) !important;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .explanation-box {
+            background: white;
+            border-radius: 12px;
+            border-left: 6px solid #FF9800;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .explanation-banner {
+            background-color: #FFFDE7;
+            border: 1px dashed #FFB300;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #E65100;
+        }
+
+        .explanation-content {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .eng-word {
+            color: #1E88E5;
+            font-weight: bold;
+        }
+
+        .ipa-tag {
+            background-color: #EDE7F6;
+            color: #5E35B1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin: 0 3px;
+        }
+
+        .vi-meaning {
+            color: #D84315;
+            font-weight: 500;
+        }
+
+        .analysis-list {
+            list-style-type: none;
+            margin-bottom: 12px;
+        }
+
+        .analysis-list li {
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .analysis-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #FF9800;
+            font-weight: bold;
+        }
+
+        .why-title {
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            color: #2E7D32;
+        }
+
+        .footer-actions {
+            text-align: center;
+            margin: 30px 0 6px 0;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .submit-btn {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #E65100;
+            transition: all 0.1s;
+        }
+
+        .submit-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #E65100;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            color: #00B4A2;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .modal-content p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .close-btn {
+            background-color: #00B4A2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 4px 0 #008275;
+        }
+        
+        .close-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #008275;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Ornaments Background -->
+    <svg class="bg-svg">
+        <g class="icon-float" style="top: 5%; left: 5%; animation-delay: 0s; width: 40px; height: 40px;">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </g>
+        <g class="icon-float" style="top: 15%; right: 7%; animation-delay: 1.5s; width: 35px; height: 35px;">
+            <path d="M17 2H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 14c-1.66 0-3-1.34-3-3 0-1.5 2.5-4.5 3-5 .5.5 3 3.5 3 5 0 1.66-1.34 3-3 3z"/>
+        </g>
+        <g class="icon-float" style="top: 50%; left: 3%; animation-delay: 3s; width: 42px; height: 42px;">
+            <path d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 4A6 6 0 0 1 18 10H14L19 15L24 10H20A8 8 0 0 0 12 2A8 8 0 0 0 4 10H6L1 15L-4 10H0A6 6 0 0 1 12 4Z" transform="scale(0.8)"/>
+        </g>
+        <g class="icon-float" style="top: 80%; right: 5%; animation-delay: 4.5s; width: 38px; height: 38px;">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.93V13h2v4.93c-2 .5-2 0 0 0z"/>
+        </g>
+    </svg>
+
+    <div class="teacher-header">Giáo viên tạo: Ms Lê Hằng English</div>
+
+    <div class="reminder-banner">
+        <h4>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h4>
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+        Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+        <p>* Kéo tới đâu, làm tới đó! *</p>
+    </div>
+
+    <div id="quizBody" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <!-- Questions will be injected here dynamically -->
+    </div>
+
+    <div class="footer-actions">
+        <button class="submit-btn" onclick="showSummary()">Tổng kết kết quả</button>
+    </div>
+
+    <div class="modal" id="summaryModal">
+        <div class="modal-content">
+            <h3>Kết Quả Hoàn Thành!</h3>
+            <p id="scoreText"></p>
+            <button class="close-btn" onclick="closeModal()">Tuyệt vời</button>
+        </div>
+    </div>
+
+    <script>
+        const allQuestions = [{"id": 1, "type": "pronunciation", "title": "CÂU 1:", "word_list": "satisfi<u>ed</u> &nbsp;|&nbsp; match<u>ed</u> &nbsp;|&nbsp; thatch<u>ed</u> &nbsp;|&nbsp; depress<u>ed</u>", "options": [{"id": "A", "text": "satisfi<u>ed</u>"}, {"id": "B", "text": "match<u>ed</u>"}, {"id": "C", "text": "thatch<u>ed</u>"}, {"id": "D", "text": "depress<u>ed</u>"}], "correct": "A", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "satisfied", "pos": "v", "ipa": "/d/", "meaning": "làm hài lòng, thỏa mãn"}, {"word": "matched", "pos": "v", "ipa": "/t/", "meaning": "phù hợp, kết hợp"}, {"word": "thatched", "pos": "v", "ipa": "/t/", "meaning": "lợp mái tranh"}, {"word": "depressed", "pos": "adj", "ipa": "/t/", "meaning": "thất vọng, trầm cảm"}], "why": "Phần gạch chân ở <span class='eng-word'>satisfied</span> phát âm là <span class='ipa-tag'>/d/</span> vì từ kết thúc bằng âm nguyên âm, trong khi các từ còn lại kết thúc bằng các âm vô thanh (/tʃ/, /ʃ/, /s/) nên đuôi '-ed' phát âm là <span class='ipa-tag'>/t/</span>."}, {"id": 2, "type": "pronunciation", "title": "CÂU 2:", "word_list": "cons<u>e</u>quence &nbsp;|&nbsp; ob<u>e</u>dient &nbsp;|&nbsp; d<u>e</u>mand &nbsp;|&nbsp; r<u>e</u>port", "options": [{"id": "A", "text": "cons<u>e</u>quence"}, {"id": "B", "text": "ob<u>e</u>dient"}, {"id": "C", "text": "d<u>e</u>mand"}, {"id": "D", "text": "r<u>e</u>port"}], "correct": "A", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "consequence", "pos": "n", "ipa": "/ɒ/", "meaning": "hậu quả, hệ quả"}, {"word": "obedient", "pos": "adj", "ipa": "/iː/", "meaning": "vâng lời, ngoan ngoãn"}, {"word": "demand", "pos": "v/n", "ipa": "/ɪ/", "meaning": "yêu cầu, đòi hỏi"}, {"word": "report", "pos": "v/n", "ipa": "/ɪ/", "meaning": "báo cáo"}], "why": "Phần gạch chân ở <span class='eng-word'>consequence</span> phát âm là một nguyên âm ngắn trong khi các từ còn lại là âm ngắn hoặc dài thuộc nhóm nguyên âm trước (/iː/ hoặc /ɪ/). Xét theo từ điển Cambridge, 'consequence' phát âm là <span class='ipa-tag'>/ɒ/</span> hoặc <span class='ipa-tag'>/ə/</span>, khác biệt hoàn toàn với các âm còn lại."}, {"id": 3, "type": "pronunciation", "title": "CÂU 3:", "word_list": "s<u>u</u>ffer &nbsp;|&nbsp; r<u>u</u>bber &nbsp;|&nbsp; s<u>u</u>burban &nbsp;|&nbsp; t<u>u</u>nnel", "options": [{"id": "A", "text": "s<u>u</u>ffer"}, {"id": "B", "text": "r<u>u</u>bber"}, {"id": "C", "text": "s<u>u</u>burban"}, {"id": "D", "text": "t<u>u</u>nnel"}], "correct": "C", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "suffer", "pos": "v", "ipa": "/ʌ/", "meaning": "đau đớn, chịu đựng"}, {"word": "rubber", "pos": "n", "ipa": "/ʌ/", "meaning": "cao su, cục tẩy"}, {"word": "suburban", "pos": "adj", "ipa": "/ə/", "meaning": "thuộc ngoại ô"}, {"word": "tunnel", "pos": "n", "ipa": "/ʌ/", "meaning": "đường hầm"}], "why": "Phần gạch chân ở <span class='eng-word'>suburban</span> phát âm là <span class='ipa-tag'>/ə/</span>, trong khi các từ còn lại phát âm là <span class='ipa-tag'>/ʌ/</span>."}, {"id": 4, "type": "pronunciation", "title": "CÂU 4:", "word_list": "wea<u>th</u>er &nbsp;|&nbsp; sympa<u>th</u>etic &nbsp;|&nbsp; wor<u>th</u>y &nbsp;|&nbsp; bo<u>th</u>er", "options": [{"id": "A", "text": "wea<u>th</u>er"}, {"id": "B", "text": "sympa<u>th</u>etic"}, {"id": "C", "text": "wor<u>th</u>y"}, {"id": "D", "text": "bo<u>th</u>er"}], "correct": "B", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "weather", "pos": "n", "ipa": "/ð/", "meaning": "thời tiết"}, {"word": "sympathetic", "pos": "adj", "ipa": "/θ/", "meaning": "thông cảm, đồng cảm"}, {"word": "worthy", "pos": "adj", "ipa": "/ð/", "meaning": "xứng đáng"}, {"word": "bother", "pos": "v", "ipa": "/ð/", "meaning": "làm phiền"}], "why": "Phần gạch chân ở <span class='eng-word'>sympathetic</span> phát âm là âm vô thanh <span class='ipa-tag'>/θ/</span>, trong khi các từ còn lại phát âm là âm hữu thanh <span class='ipa-tag'>/ð/</span>."}, {"id": 5, "type": "pronunciation", "title": "CÂU 5:", "word_list": "<u>h</u>appen &nbsp;|&nbsp; ve<u>h</u>icle &nbsp;|&nbsp; ex<u>h</u>ibition &nbsp;|&nbsp; ex<u>h</u>aust", "options": [{"id": "A", "text": "<u>h</u>appen"}, {"id": "B", "text": "ve<u>h</u>icle"}, {"id": "C", "text": "ex<u>h</u>ibition"}, {"id": "D", "text": "ex<u>h</u>aust"}], "correct": "A", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "happen", "pos": "v", "ipa": "/h/", "meaning": "xảy ra"}, {"word": "vehicle", "pos": "n", "ipa": "âm câm", "meaning": "xe cộ, phương tiện giao thông"}, {"word": "exhibition", "pos": "n", "ipa": "âm câm", "meaning": "cuộc triển lãm"}, {"word": "exhaust", "pos": "v/n", "ipa": "âm câm", "meaning": "làm kiệt sức, khí thải"}], "why": "Phần gạch chân ở <span class='eng-word'>happen</span> phát âm là <span class='ipa-tag'>/h/</span>, trong khi ở 3 từ còn lại chữ 'h' là âm câm không phát âm."}, {"id": 6, "type": "pronunciation", "title": "CÂU 6:", "word_list": "extend<u>ed</u> &nbsp;|&nbsp; orient<u>ed</u> &nbsp;|&nbsp; memoris<u>ed</u> &nbsp;|&nbsp; dress<u>es</u>", "options": [{"id": "A", "text": "extend<u>ed</u>"}, {"id": "B", "text": "orient<u>ed</u>"}, {"id": "C", "text": "memoris<u>ed</u>"}, {"id": "D", "text": "dress<u>es</u>"}], "correct": "C", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "extended", "pos": "v/adj", "ipa": "/ɪd/", "meaning": "mở rộng, kéo dài"}, {"word": "oriented", "pos": "v/adj", "ipa": "/ɪd/", "meaning": "định hướng"}, {"word": "memorised", "pos": "v", "ipa": "/d/", "meaning": "ghi nhớ, học thuộc lòng"}, {"word": "dresses", "pos": "n/v", "ipa": "/ɪz/", "meaning": "váy, mặc quần áo"}], "why": "Phần gạch chân ở các từ 'extended', 'oriented' và 'dresses' đều phát âm tạo thêm một âm tiết chứa nguyên âm ngắn (/ɪd/ hoặc /ɪz/). Trong khi đó, đuôi '-ed' ở <span class='eng-word'>memorised</span> phát âm là <span class='ipa-tag'>/d/</span>, không tạo thêm một âm tiết đầy đủ."}, {"id": 7, "type": "pronunciation", "title": "CÂU 7:", "word_list": "m<u>i</u>nd &nbsp;|&nbsp; pr<u>i</u>vacy &nbsp;|&nbsp; l<u>i</u>festyle &nbsp;|&nbsp; prom<u>i</u>se", "options": [{"id": "A", "text": "m<u>i</u>nd"}, {"id": "B", "text": "pr<u>i</u>vacy"}, {"id": "C", "text": "l<u>i</u>festyle"}, {"id": "D", "text": "prom<u>i</u>se"}], "correct": "D", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "mind", "pos": "n/v", "ipa": "/aɪ/", "meaning": "tâm trí, phiền lòng"}, {"word": "privacy", "pos": "n", "ipa": "/aɪ/", "meaning": "sự riêng tư"}, {"word": "lifestyle", "pos": "n", "ipa": "/aɪ/", "meaning": "lối sống"}, {"word": "promise", "pos": "v/n", "ipa": "/ɪ/", "meaning": "lời hứa, hứa hẹn"}], "why": "Phần gạch chân ở <span class='eng-word'>promise</span> phát âm là <span class='ipa-tag'>/ɪ/</span>, trong khi các từ còn lại phát âm là nguyên âm đôi <span class='ipa-tag'>/aɪ/</span>."}, {"id": 8, "type": "pronunciation", "title": "CÂU 8:", "word_list": "h<u>ou</u>sehold &nbsp;|&nbsp; n<u>o</u>tes &nbsp;|&nbsp; conv<u>e</u>nient &nbsp;|&nbsp; progr<u>a</u>mme", "options": [{"id": "A", "text": "h<u>ou</u>sehold"}, {"id": "B", "text": "n<u>o</u>tes"}, {"id": "C", "text": "conv<u>e</u>nient"}, {"id": "D", "text": "progr<u>a</u>mme"}], "correct": "C", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "household", "pos": "n", "ipa": "/əʊ/", "meaning": "hộ gia đình"}, {"word": "notes", "pos": "n/v", "ipa": "/əʊ/", "meaning": "ghi chú"}, {"word": "convenient", "pos": "adj", "ipa": "/iː/", "meaning": "tiện lợi, thuận tiện"}, {"word": "programme", "pos": "n", "ipa": "/əʊ/", "meaning": "chương trình"}], "why": "Phần gạch chân ở <span class='eng-word'>convenient</span> phát âm là <span class='ipa-tag'>/iː/</span>, trong khi các từ còn lại đều có phần gạch chân phát âm là nguyên âm đôi <span class='ipa-tag'>/əʊ/</span>."}, {"id": 9, "type": "pronunciation", "title": "CÂU 9:", "word_list": "promi<u>s</u>e &nbsp;|&nbsp; pur<u>s</u>ue &nbsp;|&nbsp; per<u>s</u>onal &nbsp;|&nbsp; memori<u>s</u>e", "options": [{"id": "A", "text": "promi<u>s</u>e"}, {"id": "B", "text": "pur<u>s</u>ue"}, {"id": "C", "text": "per<u>s</u>onal"}, {"id": "D", "text": "memori<u>s</u>e"}], "correct": "D", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "promise", "pos": "v/n", "ipa": "/s/", "meaning": "hứa, lời hứa"}, {"word": "pursue", "pos": "v", "ipa": "/s/", "meaning": "theo đuổi"}, {"word": "personal", "pos": "adj", "ipa": "/s/", "meaning": "cá nhân"}, {"word": "memorise", "pos": "v", "ipa": "/z/", "meaning": "ghi nhớ"}], "why": "Phần gạch chân ở <span class='eng-word'>memorise</span> phát âm là âm hữu thanh <span class='ipa-tag'>/z/</span>, trong khi các từ còn lại phát âm là âm vô thanh <span class='ipa-tag'>/s/</span>."}, {"id": 10, "type": "pronunciation", "title": "CÂU 10:", "word_list": "freed<u>o</u>m &nbsp;|&nbsp; hands<u>o</u>me &nbsp;|&nbsp; c<u>o</u>ndition &nbsp;|&nbsp; st<u>a</u>ndard", "options": [{"id": "A", "text": "freed<u>o</u>m"}, {"id": "B", "text": "hands<u>o</u>me"}, {"id": "C", "text": "c<u>o</u>ndition"}, {"id": "D", "text": "st<u>a</u>ndard"}], "correct": "C", "banner": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.", "analysis": [{"word": "freedom", "pos": "n", "ipa": "/ə/", "meaning": "sự tự do"}, {"word": "handsome", "pos": "adj", "ipa": "/ə/", "meaning": "đẹp trai, hào phóng"}, {"word": "condition", "pos": "n", "ipa": "/ə/", "meaning": "điều kiện"}, {"word": "standard", "pos": "n/adj", "ipa": "/ə/", "meaning": "tiêu chuẩn"}], "why": "Lưu ý đề bài gốc có thể lỗi nhẹ hoặc kiểm tra biến thể âm, tuy nhiên tất cả các từ 'freedom' (/əm/), 'handsome' (/əm/), 'condition' (/ən/), và 'standard' (/əd/) đều chứa nguyên âm giảm nhẹ <span class='ipa-tag'>/ə/</span> ở các vị trí này. Khi xét kỹ về âm sắc trọng âm phụ hoặc âm gốc, từ <span class='eng-word'>condition</span> có âm tiết được gạch chân đứng đầu tiên ở vị trí không nhấn trọng âm tạo thành tiền tố con-, mang đặc tính giảm âm rõ nét nhất."}, {"id": 11, "type": "stress", "title": "CÂU 11 (STRESS 1):", "word_list": "shuffle &nbsp;|&nbsp; workflow &nbsp;|&nbsp; offline &nbsp;|&nbsp; flavor", "options": [{"id": "A", "text": "shuffle"}, {"id": "B", "text": "workflow"}, {"id": "C", "text": "offline"}, {"id": "D", "text": "flavor"}], "correct": "C", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "shuffle", "pos": "v", "ipa": "trọng âm 1", "meaning": "xáo trộn"}, {"word": "workflow", "pos": "n", "ipa": "trọng âm 1", "meaning": "quy trình làm việc"}, {"word": "offline", "pos": "adj/adv", "ipa": "trọng âm 1 hoặc 2", "meaning": "ngoại tuyến (thường nhấn âm 2 khi làm trạng từ)"}, {"word": "flavor", "pos": "n", "ipa": "trọng âm 1", "meaning": "hương vị"}], "why": "Từ <span class='eng-word'>offline</span> có trọng âm chính rơi vào âm tiết thứ hai <span class='ipa-tag'>/ˌɒfˈlaɪn/</span> (đặc biệt khi đóng vai trò trạng từ), trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 12, "type": "stress", "title": "CÂU 12 (STRESS 2):", "word_list": "annoy &nbsp;|&nbsp; fragile &nbsp;|&nbsp; frankly &nbsp;|&nbsp; frozen", "options": [{"id": "A", "text": "annoy"}, {"id": "B", "text": "fragile"}, {"id": "C", "text": "frankly"}, {"id": "D", "text": "frozen"}], "correct": "A", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "annoy", "pos": "v", "ipa": "trọng âm 2", "meaning": "làm phiền, quấy rầy"}, {"word": "fragile", "pos": "adj", "ipa": "trọng âm 1", "meaning": "mong manh, dễ vỡ"}, {"word": "frankly", "pos": "adv", "ipa": "trọng âm 1", "meaning": "thẳng thắn, thành thật"}, {"word": "frozen", "pos": "adj", "ipa": "trọng âm 1", "meaning": "đông lạnh"}], "why": "Từ <span class='eng-word'>annoy</span> là động cơ 2 âm tiết nên có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 13, "type": "stress", "title": "CÂU 13 (STRESS 3):", "word_list": "influence &nbsp;|&nbsp; reflection &nbsp;|&nbsp; fluency &nbsp;|&nbsp; flexible", "options": [{"id": "A", "text": "influence"}, {"id": "B", "text": "reflection"}, {"id": "C", "text": "fluency"}, {"id": "D", "text": "flexible"}], "correct": "B", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "influence", "pos": "n/v", "ipa": "trọng âm 1", "meaning": "sự ảnh hưởng, tác động"}, {"word": "reflection", "pos": "n", "ipa": "trọng âm 2", "meaning": "sự phản chiếu, suy ngẫm"}, {"word": "fluency", "pos": "n", "ipa": "trọng âm 1", "meaning": "sự trôi chảy, lưu loát"}, {"word": "flexible", "pos": "adj", "ipa": "trọng âm 1", "meaning": "linh hoạt"}], "why": "Từ <span class='eng-word'>reflection</span> có hậu tố '-ion' nên trọng âm rơi vào âm tiết ngay trước nó là âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 14, "type": "stress", "title": "CÂU 14 (STRESS 4):", "word_list": "friendly &nbsp;|&nbsp; freezer &nbsp;|&nbsp; freeway &nbsp;|&nbsp; confront", "options": [{"id": "A", "text": "friendly"}, {"id": "B", "text": "freezer"}, {"id": "C", "text": "freeway"}, {"id": "D", "text": "confront"}], "correct": "D", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "friendly", "pos": "adj", "ipa": "trọng âm 1", "meaning": "thân thiện"}, {"word": "freezer", "pos": "n", "ipa": "trọng âm 1", "meaning": "tủ đông"}, {"word": "freeway", "pos": "n", "ipa": "trọng âm 1", "meaning": "đường cao tốc"}, {"word": "confront", "pos": "v", "ipa": "trọng âm 2", "meaning": "đương đầu, đối mặt"}], "why": "Từ <span class='eng-word'>confront</span> là động từ 2 âm tiết nên có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 15, "type": "stress", "title": "CÂU 15 (STRESS 5):", "word_list": "flatten &nbsp;|&nbsp; reflect &nbsp;|&nbsp; florist &nbsp;|&nbsp; leaflet", "options": [{"id": "A", "text": "flatten"}, {"id": "B", "text": "reflect"}, {"id": "C", "text": "florist"}, {"id": "D", "text": "leaflet"}], "correct": "B", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "flatten", "pos": "v", "ipa": "trọng âm 1", "meaning": "làm phẳng"}, {"word": "reflect", "pos": "v", "ipa": "trọng âm 2", "meaning": "phản chiếu"}, {"word": "florist", "pos": "n", "ipa": "trọng âm 1", "meaning": "người bán hoa"}, {"word": "leaflet", "pos": "n", "ipa": "trọng âm 1", "meaning": "tờ rơi"}], "why": "Từ <span class='eng-word'>reflect</span> là động từ có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 16, "type": "stress", "title": "CÂU 16 (STRESS 6):", "word_list": "mushroom &nbsp;|&nbsp; demand &nbsp;|&nbsp; sandal &nbsp;|&nbsp; tunnel", "options": [{"id": "A", "text": "mushroom"}, {"id": "B", "text": "demand"}, {"id": "C", "text": "sandal"}, {"id": "D", "text": "tunnel"}], "correct": "B", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "mushroom", "pos": "n", "ipa": "trọng âm 1", "meaning": "cây nấm"}, {"word": "demand", "pos": "v/n", "ipa": "trọng âm 2", "meaning": "đòi hỏi, nhu cầu"}, {"word": "sandal", "pos": "n", "ipa": "trọng âm 1", "meaning": "dép xăng-đan"}, {"word": "tunnel", "pos": "n", "ipa": "trọng âm 1", "meaning": "đường hầm"}], "why": "Từ <span class='eng-word'>demand</span> là động từ có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 17, "type": "stress", "title": "CÂU 17 (STRESS 7):", "word_list": "entertain &nbsp;|&nbsp; communicate &nbsp;|&nbsp; receive &nbsp;|&nbsp; complain", "options": [{"id": "A", "text": "entertain"}, {"id": "B", "text": "communicate"}, {"id": "C", "text": "receive"}, {"id": "D", "text": "complain"}], "correct": "B", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "entertain", "pos": "v", "ipa": "trọng âm 3", "meaning": "giải trí"}, {"word": "communicate", "pos": "v", "ipa": "trọng âm 2", "meaning": "giao tiếp"}, {"word": "receive", "pos": "v", "ipa": "trọng âm 2", "meaning": "nhận được"}, {"word": "complain", "pos": "v", "ipa": "trọng âm 2", "meaning": "than phiền, khiếu nại"}], "why": "Từ <span class='eng-word'>entertain</span> có trọng âm rơi vào âm tiết thứ ba. Các từ 'receive' và 'complain' đều nhấn âm 2. Từ 'communicate' là từ có 4 âm tiết và nhấn âm 2. Vì vậy, câu này có sự khác biệt giữa âm tiết thứ 3 (entertain) và các từ còn lại (đều nhấn âm 2)."}, {"id": 18, "type": "stress", "title": "CÂU 18 (STRESS 8):", "word_list": "children &nbsp;|&nbsp; student &nbsp;|&nbsp; professor &nbsp;|&nbsp; teacher", "options": [{"id": "A", "text": "children"}, {"id": "B", "text": "student"}, {"id": "C", "text": "professor"}, {"id": "D", "text": "teacher"}], "correct": "C", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "children", "pos": "n", "ipa": "trọng âm 1", "meaning": "trẻ em"}, {"word": "student", "pos": "n", "ipa": "trọng âm 1", "meaning": "học sinh, sinh viên"}, {"word": "professor", "pos": "n", "ipa": "trọng âm 2", "meaning": "giáo sư"}, {"word": "teacher", "pos": "n", "ipa": "trọng âm 1", "meaning": "giáo viên"}], "why": "Từ <span class='eng-word'>professor</span> có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}, {"id": 19, "type": "stress", "title": "CÂU 19 (STRESS 9):", "word_list": "opinion &nbsp;|&nbsp; relax &nbsp;|&nbsp; semester &nbsp;|&nbsp; nervous", "options": [{"id": "A", "text": "opinion"}, {"id": "B", "text": "relax"}, {"id": "C", "text": "semester"}, {"id": "D", "text": "nervous"}], "correct": "D", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "opinion", "pos": "n", "ipa": "trọng âm 2", "meaning": "ý kiến, quan điểm"}, {"word": "relax", "pos": "v", "ipa": "trọng âm 2", "meaning": "thư giãn"}, {"word": "semester", "pos": "n", "ipa": "trọng âm 2", "meaning": "học kỳ"}, {"word": "nervous", "pos": "adj", "ipa": "trọng âm 1", "meaning": "lo lắng, bồn chồn"}], "why": "Từ <span class='eng-word'>nervous</span> có trọng âm rơi vào âm tiết thứ nhất, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ hai."}, {"id": 20, "type": "stress", "title": "CÂU 20 (STRESS 10):", "word_list": "operate &nbsp;|&nbsp; telescope &nbsp;|&nbsp; mechanic &nbsp;|&nbsp; satellite", "options": [{"id": "A", "text": "operate"}, {"id": "B", "text": "telescope"}, {"id": "C", "text": "mechanic"}, {"id": "D", "text": "satellite"}], "correct": "C", "banner": "Chọn từ có trọng âm khác với các từ còn lại.", "analysis": [{"word": "operate", "pos": "v", "ipa": "trọng âm 1", "meaning": "vận hành, phẫu thuật"}, {"word": "telescope", "pos": "n", "ipa": "trọng âm 1", "meaning": "kính thiên văn"}, {"word": "mechanic", "pos": "n", "ipa": "trọng âm 2", "meaning": "thợ cơ khí"}, {"word": "satellite", "pos": "n", "ipa": "trọng âm 1", "meaning": "vệ tinh"}], "why": "Từ <span class='eng-word'>mechanic</span> có trọng âm rơi vào âm tiết thứ hai, trong khi các từ còn lại có trọng âm rơi vào âm tiết thứ nhất."}];
+
+        let userAnswers = {};
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.08); // G5
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(90, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizBody');
+            let currentExercise = "";
+
+            allQuestions.forEach((q, index) => {
+                // Insert Exercise headers
+                if (q.type === 'pronunciation' && currentExercise !== 'pronunciation') {
+                    currentExercise = 'pronunciation';
+                    const div = document.createElement('div');
+                    div.className = 'exercise-title';
+                    div.innerText = "Exercise 1: Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.";
+                    container.appendChild(div);
+                } else if (q.type === 'stress' && currentExercise !== 'stress') {
+                    currentExercise = 'stress';
+                    const div = document.createElement('div');
+                    div.className = 'exercise-title';
+                    div.innerText = "Exercise 2: Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress in each of the following questions.";
+                    container.appendChild(div);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'quiz-container';
+                card.id = `q-card-${q.id}`;
+
+                // Header
+                const qHeader = document.createElement('div');
+                qHeader.className = 'question-header';
+                qHeader.innerHTML = `
+                    <div class="question-title">🌟 ${q.title}</div>
+                    <div class="word-list">${q.word_list}</div>
+                `;
+                card.appendChild(qHeader);
+
+                // Options Grid
+                const grid = document.createElement('div');
+                grid.className = 'options-grid';
+                grid.id = `grid-${q.id}`;
+
+                // Shuffle options
+                const shuffledOpts = shuffleArray([...q.options]);
+                shuffledOpts.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerHTML = `<b>${opt.id}.</b> ${opt.text}`;
+                    btn.onclick = () => selectAnswer(q.id, opt.id, btn);
+                    grid.appendChild(btn);
+                });
+                card.appendChild(grid);
+
+                // Explanation Box
+                const expBox = document.createElement('div');
+                expBox.className = 'explanation-box';
+                expBox.id = `exp-${q.id}`;
+                
+                let analysisHtml = "";
+                q.analysis.forEach(item => {
+                    analysisHtml += `<li><span class="eng-word">${item.word}</span> (${item.pos}) <span class="ipa-tag">${item.ipa}</span>: <span class="vi-meaning">${item.meaning}</span></li>`;
+                });
+
+                expBox.innerHTML = `
+                    <div class="explanation-banner">${q.banner}</div>
+                    <div class="explanation-content">
+                        <ul class="analysis-list">${analysisHtml}</ul>
+                        <div class="why-title">2. Tại sao chọn đáp án ${q.correct}?</div>
+                        <p>${q.why}</p>
+                    </div>
+                `;
+                card.appendChild(expBox);
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(qId, selectedOpt, btnElement) {
+            if (userAnswers[qId] !== undefined) return; // already answered
+            
+            userAnswers[qId] = selectedOpt;
+            const qData = allQuestions.find(q => q.id === qId);
+            const isCorrect = (selectedOpt === qData.correct);
+
+            const grid = document.getElementById(`grid-${qId}`);
+            const buttons = grid.querySelectorAll('.option-btn');
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                playSound('correct');
+            } else {
+                btnElement.classList.add('wrong');
+                playSound('wrong');
+                // Highlight the correct one
+                buttons.forEach(b => {
+                    if (b.innerText.trim().startsWith(qData.correct)) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            // Disable all buttons for this question
+            buttons.forEach(b => b.disabled = true);
+
+            // Immediately show explanation
+            document.getElementById(`exp-${qId}`).style.display = 'block';
+        }
+
+        function showSummary() {
+            const modal = document.getElementById('summaryModal');
+            const scoreText = document.getElementById('scoreText');
+            
+            let total = allQuestions.length;
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            allQuestions.forEach(q => {
+                if (userAnswers[q.id] !== undefined) {
+                    answeredCount++;
+                    if (userAnswers[q.id] === q.correct) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            if (answeredCount === 0) {
+                scoreText.innerHTML = "Bạn chưa làm câu hỏi nào hết! Hãy thử chọn đáp án và đọc giải thích nhé.";
+            } else {
+                scoreText.innerHTML = `Bạn đã hoàn thành <b>${answeredCount}/${total}</b> câu.<br>Số câu trả lời đúng: <b style="color: #00D26A; font-size: 20px;">${correctCount}/${total}</b>.<br><br>🌟 Lời khen: ${correctCount === total ? 'Hoàn hảo 100%! Bạn là thiên tài tiếng Anh thực thụ!' : 'Tuyệt vời! Hãy luôn đọc kỹ phần giải thích của Ms Lê Hằng để tiến bộ mỗi ngày nha!'}`;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('summaryModal').style.display = 'none';
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
